@@ -1,0 +1,125 @@
+<h2>主界面布局方案</h2>
+<p class="subtitle">选择最符合你期望的整体布局风格</p>
+
+<div class="cards">
+
+  <!-- Option A: Table-centric -->
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#1e1e2e;padding:12px;border-radius:6px;font-family:monospace;font-size:11px;">
+      <div style="display:flex;gap:6px;margin-bottom:8px;">
+        <div style="background:#313244;border-radius:4px;padding:4px 10px;color:#cdd6f4;font-size:10px;">+ 添加</div>
+        <div style="background:#313244;border-radius:4px;padding:4px 10px;color:#cdd6f4;font-size:10px;">导入</div>
+        <div style="background:#313244;border-radius:4px;padding:4px 10px;color:#cdd6f4;font-size:10px;">导出</div>
+        <div style="margin-left:auto;background:#313244;border-radius:4px;padding:4px 10px;color:#a6adc8;font-size:10px;">🔍 搜索</div>
+      </div>
+      <div style="background:#181825;border-radius:4px;overflow:hidden;">
+        <div style="display:grid;grid-template-columns:60px 1fr 80px 1fr 80px 70px;gap:4px;padding:5px 8px;background:#313244;color:#a6adc8;font-size:9px;">
+          <span>状态</span><span>监听地址:端口</span><span>→</span><span>目标地址:端口</span><span>协议</span><span>操作</span>
+        </div>
+        <div style="display:grid;grid-template-columns:60px 1fr 80px 1fr 80px 70px;gap:4px;padding:5px 8px;border-bottom:1px solid #313244;color:#cdd6f4;font-size:9px;align-items:center;">
+          <span style="color:#a6e3a1;">● 启用</span><span>0.0.0.0:8080</span><span style="color:#89b4fa;">→</span><span>192.168.1.10:80</span><span>v4tov4</span><span style="color:#89b4fa;font-size:9px;">编辑 删</span>
+        </div>
+        <div style="display:grid;grid-template-columns:60px 1fr 80px 1fr 80px 70px;gap:4px;padding:5px 8px;border-bottom:1px solid #313244;color:#cdd6f4;font-size:9px;align-items:center;">
+          <span style="color:#f38ba8;">● 停用</span><span>0.0.0.0:3389</span><span style="color:#89b4fa;">→</span><span>172.16.0.5:3389</span><span>v4tov4</span><span style="color:#89b4fa;font-size:9px;">编辑 删</span>
+        </div>
+        <div style="display:grid;grid-template-columns:60px 1fr 80px 1fr 80px 70px;gap:4px;padding:5px 8px;color:#cdd6f4;font-size:9px;align-items:center;">
+          <span style="color:#a6e3a1;">● 启用</span><span>0.0.0.0:443</span><span style="color:#89b4fa;">→</span><span>10.0.0.2:443</span><span>v4tov4</span><span style="color:#89b4fa;font-size:9px;">编辑 删</span>
+        </div>
+      </div>
+      <div style="margin-top:8px;padding:6px 8px;background:#181825;border-radius:4px;font-size:9px;color:#a6adc8;">
+        共 3 条规则 · 2 启用 · 1 停用
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A. 紧凑表格式</h3>
+      <p>所有规则在一张表里，工具栏在顶部，信息密度高，适合规则多的场景</p>
+    </div>
+  </div>
+
+  <!-- Option B: Master-Detail -->
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#1e1e2e;padding:12px;border-radius:6px;font-family:monospace;font-size:11px;display:flex;gap:8px;">
+      <!-- Left list -->
+      <div style="width:45%;background:#181825;border-radius:4px;overflow:hidden;">
+        <div style="padding:6px 8px;background:#313244;color:#a6adc8;font-size:9px;">规则列表</div>
+        <div style="padding:6px 8px;background:#45475a;border-left:3px solid #89b4fa;color:#cdd6f4;font-size:9px;">
+          <div style="color:#a6e3a1;font-size:8px;">● 启用</div>
+          <div>0.0.0.0:8080</div>
+          <div style="color:#a6adc8;font-size:8px;">→ 192.168.1.10:80</div>
+        </div>
+        <div style="padding:6px 8px;border-left:3px solid transparent;color:#a6adc8;font-size:9px;">
+          <div style="color:#f38ba8;font-size:8px;">● 停用</div>
+          <div>0.0.0.0:3389</div>
+          <div style="color:#6c7086;font-size:8px;">→ 172.16.0.5:3389</div>
+        </div>
+        <div style="padding:6px 8px;border-left:3px solid transparent;color:#a6adc8;font-size:9px;">
+          <div style="color:#a6e3a1;font-size:8px;">● 启用</div>
+          <div>0.0.0.0:443</div>
+          <div style="color:#6c7086;font-size:8px;">→ 10.0.0.2:443</div>
+        </div>
+      </div>
+      <!-- Right detail -->
+      <div style="flex:1;background:#181825;border-radius:4px;padding:8px;">
+        <div style="color:#cdd6f4;font-size:10px;margin-bottom:6px;font-weight:bold;">规则详情</div>
+        <div style="font-size:9px;color:#a6adc8;margin-bottom:3px;">监听地址</div>
+        <div style="font-size:9px;color:#cdd6f4;margin-bottom:6px;">0.0.0.0 : 8080</div>
+        <div style="font-size:9px;color:#a6adc8;margin-bottom:3px;">目标地址</div>
+        <div style="font-size:9px;color:#cdd6f4;margin-bottom:6px;">192.168.1.10 : 80</div>
+        <div style="font-size:9px;color:#a6adc8;margin-bottom:3px;">协议</div>
+        <div style="font-size:9px;color:#cdd6f4;margin-bottom:8px;">v4tov4</div>
+        <div style="display:flex;gap:4px;margin-top:4px;">
+          <div style="background:#89b4fa;border-radius:3px;padding:3px 8px;color:#1e1e2e;font-size:8px;">测试连通</div>
+          <div style="background:#313244;border-radius:3px;padding:3px 8px;color:#cdd6f4;font-size:8px;">编辑</div>
+          <div style="background:#f38ba8;border-radius:3px;padding:3px 8px;color:#1e1e2e;font-size:8px;">删除</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B. 主从面板式</h3>
+      <p>左侧规则列表，右侧详情+操作区，点选后展示完整信息，适合细节操作多的场景</p>
+    </div>
+  </div>
+
+  <!-- Option C: Card grid -->
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#1e1e2e;padding:12px;border-radius:6px;font-family:monospace;font-size:11px;">
+      <div style="display:flex;gap:4px;margin-bottom:8px;">
+        <div style="background:#89b4fa;border-radius:4px;padding:3px 10px;color:#1e1e2e;font-size:9px;">+ 添加规则</div>
+        <div style="margin-left:auto;font-size:9px;color:#a6adc8;padding:3px 0;">共 3 条</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+        <div style="background:#181825;border-radius:6px;padding:8px;border-left:3px solid #a6e3a1;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:9px;color:#a6e3a1;">● 启用</span>
+            <span style="font-size:8px;color:#6c7086;">v4→v4</span>
+          </div>
+          <div style="font-size:11px;color:#cdd6f4;font-weight:bold;">:8080</div>
+          <div style="font-size:8px;color:#89b4fa;margin:2px 0;">→ 192.168.1.10:80</div>
+          <div style="display:flex;gap:4px;margin-top:6px;">
+            <span style="font-size:8px;color:#a6adc8;cursor:pointer;">🔍测试</span>
+            <span style="font-size:8px;color:#a6adc8;cursor:pointer;">✏️编辑</span>
+            <span style="font-size:8px;color:#f38ba8;cursor:pointer;">🗑删除</span>
+          </div>
+        </div>
+        <div style="background:#181825;border-radius:6px;padding:8px;border-left:3px solid #f38ba8;opacity:0.7;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:9px;color:#f38ba8;">● 停用</span>
+            <span style="font-size:8px;color:#6c7086;">v4→v4</span>
+          </div>
+          <div style="font-size:11px;color:#cdd6f4;font-weight:bold;">:3389</div>
+          <div style="font-size:8px;color:#89b4fa;margin:2px 0;">→ 172.16.0.5:3389</div>
+          <div style="display:flex;gap:4px;margin-top:6px;">
+            <span style="font-size:8px;color:#a6adc8;cursor:pointer;">🔍测试</span>
+            <span style="font-size:8px;color:#a6adc8;cursor:pointer;">✏️编辑</span>
+            <span style="font-size:8px;color:#f38ba8;cursor:pointer;">🗑删除</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C. 卡片网格式</h3>
+      <p>每条规则是一张卡片，视觉突出，操作直接，规则少时美观，规则多时需要滚动</p>
+    </div>
+  </div>
+
+</div>

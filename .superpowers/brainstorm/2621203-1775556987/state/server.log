@@ -1,0 +1,8 @@
+{"type":"server-started","port":64126,"host":"127.0.0.1","url_host":"localhost","url":"http://localhost:64126","screen_dir":"/home/zx/dev/netsh_gui/.superpowers/brainstorm/2621203-1775556987/content","state_dir":"/home/zx/dev/netsh_gui/.superpowers/brainstorm/2621203-1775556987/state"}
+{"type":"screen-added","file":"/home/zx/dev/netsh_gui/.superpowers/brainstorm/2621203-1775556987/content/layout.html"}
+{"type":"screen-added","file":"/home/zx/dev/netsh_gui/.superpowers/brainstorm/2621203-1775556987/content/waiting.html"}
+{"type":"screen-added","file":"/home/zx/dev/netsh_gui/.superpowers/brainstorm/2621203-1775556987/content/ui-detail.html"}
+{"source":"user-event","type":"click","text":"✓\n    确认此设计继续下一节","choice":"approve","id":null,"timestamp":1775558792753}
+{"source":"user-event","type":"click","text":"✓\n    确认此设计继续下一节","choice":"approve","id":null,"timestamp":1775558803598}
+{"type":"screen-added","file":"/home/zx/dev/netsh_gui/.superpowers/brainstorm/2621203-1775556987/content/waiting-2.html"}
+{"type":"server-stopped","reason":"idle timeout"}
