@@ -6,6 +6,13 @@
     <RuntimeIdentifier>win10-x64</RuntimeIdentifier>
     <PublishProfile>win10-x64</PublishProfile>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+
+    <!-- MSIX Packaging Configuration -->
+    <GenerateAppxPackageOnBuild>false</GenerateAppxPackageOnBuild>
+    <AppxPackageDir>$(ProjectDir)bin\$(Configuration)\$(Platform)\AppxPackages\</AppxPackageDir>
+    <AppxPackageName>PortProxyManager</AppxPackageName>
+    <AppxPublisherName>CN=PortProxyManager</AppxPublisherName>
+    <AppxVersion>1.0.0.0</AppxVersion>
   </PropertyGroup>
 
   <ItemGroup>
