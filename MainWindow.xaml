@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="PortProxyManager.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="PortProxy Manager"
+    Width="1200"
+    Height="700">
+
+    <Grid RowDefinitions="60,*,40">
+        <!-- 工具栏 -->
+        <Border Grid.Row="0" Background="{ThemeResource SurfaceSecondary}">
+            <StackPanel Orientation="Horizontal" Padding="12" Spacing="8">
+                <Button x:Name="AddRuleButton" Content="+ 添加规则"/>
+                <Button Content="导入"/>
+                <Button Content="导出"/>
+                <TextBox PlaceholderText="🔍 搜索规则..." Width="200" HorizontalAlignment="Right"/>
+            </StackPanel>
+        </Border>
+
+        <!-- 主内容区域 -->
+        <Grid Grid.Row="1" ColumnDefinitions="300,*">
+            <!-- 左侧规则列表 -->
+            <Border Grid.Column="0" BorderThickness="0,0,1,0" BorderBrush="{ThemeResource DividerStrokeColorDefault}">
+                <ListView x:Name="RuleListView" SelectionMode="Single">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="12" ColumnDefinitions="Auto,*,Auto">
+                                <TextBlock Grid.Column="0" Text="●" Margin="0,0,8,0"/>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding ListenPort}" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding TargetAddress}" FontSize="12" Opacity="0.7"/>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Border>
+
+            <!-- 右侧规则详情 -->
+            <ScrollViewer Grid.Column="1" Padding="24">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="规则详情" FontSize="20" FontWeight="Bold"/>
+
+                    <!-- 规则信息 -->
+                    <StackPanel Spacing="12">
+                        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto">
+                            <TextBlock Text="监听地址:" Grid.Row="0" Grid.Column="0"/>
+                            <TextBlock x:Name="ListenAddressBlock" Grid.Row="0" Grid.Column="1"/>
+
+                            <TextBlock Text="监听端口:" Grid.Row="1" Grid.Column="0"/>
+                            <TextBlock x:Name="ListenPortBlock" Grid.Row="1" Grid.Column="1"/>
+
+                            <TextBlock Text="目标地址:" Grid.Row="2" Grid.Column="0"/>
+                            <TextBlock x:Name="TargetAddressBlock" Grid.Row="2" Grid.Column="1"/>
+
+                            <TextBlock Text="目标端口:" Grid.Row="3" Grid.Column="0"/>
+                            <TextBlock x:Name="TargetPortBlock" Grid.Row="3" Grid.Column="1"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- 启用/禁用开关 -->
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <TextBlock Text="状态:"/>
+                        <ToggleSwitch x:Name="EnabledToggle"/>
+                    </StackPanel>
+
+                    <!-- 连通测试 -->
+                    <Button x:Name="TestConnectivityButton" Content="🔌 连通性测试"/>
+                    <TextBlock x:Name="ConnectivityResultBlock" TextWrapping="Wrap"/>
+
+                    <!-- 操作按钮 -->
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Button Content="编辑"/>
+                        <Button Content="复制"/>
+                        <Button Content="删除" Foreground="Red"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- 状态栏 -->
+        <Border Grid.Row="2" Background="{ThemeResource SurfaceSecondary}" BorderThickness="0,1,0,0" BorderBrush="{ThemeResource DividerStrokeColorDefault}">
+            <StackPanel Orientation="Horizontal" Padding="12" VerticalAlignment="Center">
+                <TextBlock x:Name="StatusTextBlock" Text="共 0 条规则"/>
+                <TextBlock Margin="12,0,0,0" Text="🔔 托盘运行中" Foreground="Green"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
