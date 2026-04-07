@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="PortProxyManager.Views.RuleEditorDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="规则编辑"
+    PrimaryButtonText="确定"
+    CloseButtonText="取消">
+
+    <StackPanel Spacing="12">
+        <TextBlock Text="监听地址" FontWeight="Bold"/>
+        <TextBox x:Name="ListenAddressBox" PlaceholderText="0.0.0.0"/>
+
+        <TextBlock Text="监听端口" FontWeight="Bold"/>
+        <NumberBox x:Name="ListenPortBox" Minimum="1" Maximum="65535"/>
+
+        <TextBlock Text="目标地址" FontWeight="Bold"/>
+        <TextBox x:Name="TargetAddressBox" PlaceholderText="127.0.0.1"/>
+
+        <TextBlock Text="目标端口" FontWeight="Bold"/>
+        <NumberBox x:Name="TargetPortBox" Minimum="1" Maximum="65535"/>
+
+        <TextBlock Text="协议类型" FontWeight="Bold"/>
+        <ComboBox x:Name="ProtocolBox">
+            <ComboBoxItem>v4tov4</ComboBoxItem>
+            <ComboBoxItem>v4tov6</ComboBoxItem>
+            <ComboBoxItem>v6tov4</ComboBoxItem>
+            <ComboBoxItem>v6tov6</ComboBoxItem>
+        </ComboBox>
+
+        <CheckBox x:Name="SyncFirewallCheck" Content="同步开放防火墙入站" IsChecked="True"/>
+
+        <TextBlock x:Name="ValidationErrorBlock" Foreground="Red" TextWrapping="Wrap"/>
+    </StackPanel>
+</ContentDialog>
